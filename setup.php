@@ -28,7 +28,35 @@ $kernel->bootstrap();
 use App\Services\MysqliConnectionService;
 use Illuminate\Support\Facades\Artisan;
 
-$configuredToken = (string) env('DEPLOY_SETUP_TOKEN', '');
+/**
+ * Read a key directly from .env so setup.php still works even when
+ * Laravel's config cache (bootstrap/cache/config.php) is active.
+ */
+function readEnvDirect(string $envFile, string $key): string
+{
+    if (! is_file($envFile) || ! is_readable($envFile)) {
+        return '';
+    }
+
+    $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#')) {
+            continue;
+        }
+        if (str_starts_with($line, $key . '=')) {
+            $val = trim(substr($line, strlen($key) + 1));
+            return trim($val, "\"'");
+        }
+    }
+
+    return '';
+}
+
+$configuredToken = readEnvDirect($basePath . '/.env', 'DEPLOY_SETUP_TOKEN');
+if ($configuredToken === '') {
+    $configuredToken = (string) env('DEPLOY_SETUP_TOKEN', '');
+}
 $isAuthenticated = false;
 $authError = null;
 $commandOutput = null;
@@ -97,9 +125,11 @@ if ($isAuthenticated && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['a
                     break;
 
                 case 'key_generate':
-                    $lastActionLabel = 'Generate Application Key (key:generate --force)';
+                    $lastActionLabel = 'Generate Application Key & Clear Config Cache';
                     Artisan::call('key:generate', ['--force' => true]);
-                    $commandOutput = trim(Artisan::output());
+                    $out = trim(Artisan::output());
+                    Artisan::call('config:clear');
+                    $commandOutput = trim($out . "\n" . trim(Artisan::output()));
                     $commandStatus = 'success';
                     break;
 
