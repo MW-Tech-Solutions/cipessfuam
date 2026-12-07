@@ -1,0 +1,535 @@
+/* IPESS - JOSTUM Institutional Design System (Upgraded Typography & Hero/Auth Polish) */
+:root {
+    --ipess-forest: #0B4F32;
+    --ipess-forest-dark: #062D1C;
+    --ipess-emerald: #157347;
+    --ipess-emerald-soft: #ECFDF5;
+    --ipess-gold: #D97706;
+    --ipess-gold-soft: #FEF3C7;
+    --ipess-bg: #F8FAFC;
+    --ipess-surface: #FFFFFF;
+    --ipess-border: #E2E8F0;
+    --ipess-ink: #0F172A;
+    --ipess-muted: #475569;
+    --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--ipess-bg);
+    color: var(--ipess-ink);
+    line-height: 1.65;
+    font-size: 0.96rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ipess-ink);
+}
+
+.fw-extrabold {
+    font-weight: 800 !important;
+}
+
+.fw-bold {
+    font-weight: 700 !important;
+}
+
+/* Institutional Utility Bar & Navbar */
+.ipess-utility-bar {
+    background-color: var(--ipess-forest-dark);
+    color: #E2E8F0;
+    font-size: 0.81rem;
+    letter-spacing: 0.01em;
+}
+
+.ipess-utility-bar a {
+    color: #E2E8F0;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.ipess-utility-bar a:hover {
+    color: #FCD34D;
+}
+
+.ipess-navbar {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--ipess-border);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.ipess-navbar .nav-link {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.91rem;
+    color: var(--ipess-ink);
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.45rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ipess-navbar .nav-link:hover,
+.ipess-navbar .nav-link.active {
+    color: var(--ipess-forest);
+    background-color: var(--ipess-emerald-soft);
+}
+
+/* Institutional Buttons */
+.btn {
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    border-radius: 0.5rem;
+}
+
+.btn-ipess {
+    background-color: var(--ipess-forest);
+    border-color: var(--ipess-forest);
+    color: #FFFFFF;
+}
+
+.btn-ipess:hover,
+.btn-ipess:focus {
+    background-color: var(--ipess-emerald);
+    border-color: var(--ipess-emerald);
+    color: #FFFFFF;
+}
+
+.btn-outline-ipess {
+    border-color: var(--ipess-forest);
+    color: var(--ipess-forest);
+}
+
+.btn-outline-ipess:hover {
+    background-color: var(--ipess-forest);
+    color: #FFFFFF;
+}
+
+.btn-ipess-gold {
+    background-color: var(--ipess-gold);
+    border-color: var(--ipess-gold);
+    color: #FFFFFF;
+}
+
+.btn-ipess-gold:hover {
+    background-color: #B45309;
+    border-color: #B45309;
+    color: #FFFFFF;
+}
+
+/* Upgraded Flagship Hero Section */
+.ipess-hero {
+    background: linear-gradient(135deg, #062D1C 0%, #0B4F32 58%, #157347 100%);
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+
+.ipess-hero-flagship {
+    position: relative;
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    background-color: #062D1C;
+    color: #FFFFFF;
+    overflow: hidden;
+}
+
+.ipess-hero-bg-photo {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.03);
+    filter: brightness(0.42) saturate(1.08);
+    z-index: 0;
+}
+
+.ipess-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(6, 45, 28, 0.94) 0%, rgba(11, 79, 50, 0.84) 52%, rgba(6, 45, 28, 0.72) 100%);
+    z-index: 1;
+}
+
+.ipess-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.ipess-hero-glass {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 1rem;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+}
+
+.ipess-hero-stat-pill {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+}
+
+/* Split-Screen Institutional Auth Layout */
+.ipess-auth-shell {
+    min-height: calc(100vh - 125px);
+    display: flex;
+    align-items: stretch;
+}
+
+.ipess-auth-visual {
+    position: relative;
+    background-color: var(--ipess-forest-dark);
+    color: #FFFFFF;
+    overflow: hidden;
+    border-radius: 1.25rem;
+}
+
+.ipess-auth-visual-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.32;
+}
+
+.ipess-auth-visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, rgba(6, 45, 28, 0.94) 0%, rgba(11, 79, 50, 0.86) 60%, rgba(21, 115, 71, 0.82) 100%);
+}
+
+.ipess-auth-visual-content {
+    position: relative;
+    z-index: 2;
+}
+
+.ipess-auth-card {
+    background: var(--ipess-surface);
+    border: 1px solid var(--ipess-border);
+    border-radius: 1.25rem;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+}
+
+.ipess-input-clean .form-control {
+    padding: 0.68rem 0.9rem;
+    border-color: #CBD5E1;
+    font-size: 0.94rem;
+}
+
+.ipess-input-clean .form-control:focus {
+    border-color: var(--ipess-forest);
+    box-shadow: 0 0 0 0.2rem rgba(11, 79, 50, 0.14);
+}
+
+.ipess-input-clean .input-group-text {
+    border-color: #CBD5E1;
+    background-color: #F8FAFC;
+    color: var(--ipess-forest);
+}
+
+/* Cards & Surfaces */
+.ipess-card {
+    background-color: var(--ipess-surface);
+    border: 1px solid var(--ipess-border);
+    border-radius: 0.85rem;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ipess-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(11, 79, 50, 0.09);
+    border-color: #A7F3D0;
+}
+
+.ipess-badge-soft {
+    background-color: var(--ipess-emerald-soft);
+    color: var(--ipess-forest);
+    font-weight: 600;
+    border: 1px solid #A7F3D0;
+}
+
+.ipess-badge-gold {
+    background-color: var(--ipess-gold-soft);
+    color: #92400E;
+    font-weight: 600;
+    border: 1px solid #FDE68A;
+}
+
+.ipess-icon-box {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.65rem;
+    background-color: var(--ipess-emerald-soft);
+    color: var(--ipess-forest);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.ipess-impact-bar {
+    background: linear-gradient(90deg, var(--ipess-forest-dark), var(--ipess-forest));
+    color: #FFFFFF;
+}
+
+.ipess-leader-avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: var(--ipess-emerald-soft);
+    color: var(--ipess-forest);
+    border: 2.5px solid var(--ipess-forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.ipess-leader-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+/* Footer */
+.ipess-footer {
+    background-color: #052315;
+    color: #CBD5E1;
+}
+
+.ipess-footer h6 {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.ipess-footer a {
+    color: #CBD5E1;
+    text-decoration: none;
+}
+
+.ipess-footer a:hover {
+    color: #FCD34D;
+}
+
+/* Portal Sidebar Layout */
+.portal-wrapper {
+    min-height: 100vh;
+    display: flex;
+}
+
+.portal-sidebar {
+    width: 270px;
+    background-color: var(--ipess-forest-dark);
+    color: #E2E8F0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.portal-sidebar .nav-link {
+    color: #CBD5E1;
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.25rem;
+}
+
+.portal-sidebar .nav-link:hover,
+.portal-sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+}
+
+.portal-sidebar .nav-link.active {
+    border-left: 3px solid var(--ipess-gold);
+}
+
+.portal-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.portal-topbar {
+    background-color: var(--ipess-surface);
+    border-bottom: 1px solid var(--ipess-border);
+    padding: 0.85rem 1.5rem;
+}
+
+.bg-indigo {
+    background-color: #4F46E5 !important;
+}
+
+.text-forest {
+    color: var(--ipess-forest) !important;
+}
+
+.text-gold {
+    color: var(--ipess-gold) !important;
+}
+
+/* Floating Auto-Dismissing Toast Notifications */
+.ipess-toast-stack {
+    position: fixed;
+    top: 5.25rem;
+    right: 1.25rem;
+    z-index: 1090;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: min(400px, calc(100vw - 2rem));
+    pointer-events: none;
+}
+
+.ipess-toast {
+    pointer-events: auto;
+    background: #FFFFFF;
+    border-radius: 0.75rem;
+    border: 1px solid var(--ipess-border);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
+    overflow: hidden;
+    animation: ipessToastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.ipess-toast.is-hiding {
+    opacity: 0;
+    transform: translateX(24px);
+}
+
+.ipess-toast-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+}
+
+.ipess-toast-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.ipess-toast-success .ipess-toast-icon {
+    background-color: var(--ipess-emerald-soft);
+    color: var(--ipess-forest);
+}
+
+.ipess-toast-danger .ipess-toast-icon {
+    background-color: #FEF2F2;
+    color: #DC2626;
+}
+
+.ipess-toast-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ipess-toast-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ipess-ink);
+    line-height: 1.25;
+}
+
+.ipess-toast-msg {
+    font-size: 0.83rem;
+    color: var(--ipess-muted);
+    margin-top: 0.15rem;
+}
+
+.ipess-toast-close {
+    font-size: 0.72rem;
+    margin-top: 0.15rem;
+}
+
+.ipess-toast-progress {
+    height: 3px;
+    background: #F1F5F9;
+    width: 100%;
+}
+
+.ipess-toast-progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    animation: ipessToastTimer linear forwards;
+}
+
+.ipess-toast-success .ipess-toast-progress span {
+    background: var(--ipess-emerald);
+}
+
+.ipess-toast-danger .ipess-toast-progress span {
+    background: #DC2626;
+}
+
+@keyframes ipessToastIn {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes ipessToastTimer {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+
+/* Print Rules for Official Letters & Certificates */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #FFFFFF !important;
+    }
+    .print-sheet {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        margin: 0 !important;
+        padding: 1.5rem !important;
+    }
+}
