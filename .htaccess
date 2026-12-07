@@ -1,15 +1,16 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Block direct browser access to sensitive dotfiles and Laravel internal files
+    # Block direct browser access to sensitive dotfiles and Laravel internal directories
     RewriteRule ^(\.env|\.git|composer\.json|composer\.lock|artisan|phpunit\.xml|package\.json) - [F,L,NC]
-    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|tests|vendor)(/|$) - [F,L,NC]
+    RewriteRule ^storage/(app|framework|logs)(/|$) - [F,L,NC]
 
     # Allow root setup.php directly when accessed
     RewriteCond %{REQUEST_URI} ^/setup\.php$ [NC]
     RewriteRule ^ - [L]
 
-    # Route all other requests seamlessly into /public
+    # Route all other requests (including /storage/*) seamlessly into /public
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

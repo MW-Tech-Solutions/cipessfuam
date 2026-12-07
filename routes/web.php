@@ -13,6 +13,20 @@ use App\Http\Controllers\SafeguardsAdminController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
+// Fallback public storage route for shared hosting / cPanel servers where symlinks are restricted
+Route::get('/storage/{path}', function (string $path) {
+    $cleanPath = ltrim(str_replace(['..', '\\'], ['', '/'], $path), '/');
+    $fullPath = storage_path('app/public/' . $cleanPath);
+
+    if (! is_file($fullPath)) {
+        abort(404);
+    }
+
+    return response()->file($fullPath, [
+        'Cache-Control' => 'public, max-age=604800',
+    ]);
+})->where('path', '.*')->name('storage.serve');
+
 // =========================================================================
 // PUBLIC INSTITUTIONAL WEBSITE
 // =========================================================================
