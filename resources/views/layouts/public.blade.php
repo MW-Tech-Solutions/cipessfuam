@@ -15,43 +15,76 @@
     @stack('styles')
 </head>
 <body>
-    <!-- Institutional Top Utility Bar -->
-    <div class="ipess-utility-bar py-2 no-print">
-        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div class="d-flex flex-wrap align-items-center gap-3">
-                <span><i class="bi bi-telephone-fill text-warning me-1"></i> {{ $siteSettings['official_phone'] ?? '+234 8066 321 522' }}</span>
-                <span><i class="bi bi-envelope-fill text-warning me-1"></i> <a href="mailto:{{ $siteSettings['official_email'] ?? 'cipess@cipessfuam.edu.ng' }}">{{ $siteSettings['official_email'] ?? 'cipess@cipessfuam.edu.ng' }}</a></span>
-                <span class="d-none d-lg-inline-flex align-items-center badge rounded-pill text-bg-success bg-opacity-75 fw-normal">
-                    <i class="bi bi-broadcast me-1"></i> {{ $siteSettings['admission_banner_status'] ?? '2026/2027 Admissions Open' }}
-                </span>
-            </div>
-            <div class="d-flex align-items-center gap-3">
-                <a href="{{ route('safeguards.index') }}" class="fw-semibold text-warning">
-                    <i class="bi bi-shield-exclamation me-1"></i> Safeguards Quick Report
-                </a>
-                @auth
-                    <a href="{{ route('dashboard') }}" class="btn btn-sm btn-warning text-dark fw-semibold py-0 px-2">
-                        <i class="bi bi-speedometer2 me-1"></i> My Portal
+    <!-- LINE 1: Executive Institutional Top Utility Strip (Strict 1-Line on Mobile & Desktop) -->
+    <div class="ipess-utility-bar no-print">
+        <div class="container">
+            <div class="ipess-utility-inner">
+                <div class="ipess-utility-left">
+                    <a href="tel:{{ preg_replace('/\s+/', '', $siteSettings['official_phone'] ?? '+2348066321522') }}" class="ipess-utility-item">
+                        <i class="bi bi-telephone-fill text-warning"></i>
+                        <span>{{ $siteSettings['official_phone'] ?? '+234 8066 321 522' }}</span>
                     </a>
-                @else
-                    <a href="{{ route('login') }}"><i class="bi bi-box-arrow-in-right me-1"></i> Portal Login</a>
-                    <a href="{{ route('register') }}" class="btn btn-sm btn-outline-light py-0 px-2">Register</a>
-                @endauth
+                    <a href="mailto:{{ $siteSettings['official_email'] ?? 'cipess@cipessfuam.edu.ng' }}" class="ipess-utility-item d-none d-md-inline-flex">
+                        <i class="bi bi-envelope-fill text-warning"></i>
+                        <span>{{ $siteSettings['official_email'] ?? 'cipess@cipessfuam.edu.ng' }}</span>
+                    </a>
+                    <span class="ipess-live-pill d-none d-xl-inline-flex">
+                        <span class="ipess-live-dot"></span>
+                        {{ $siteSettings['admission_banner_status'] ?? '2026/2027 Admissions Open' }}
+                    </span>
+                </div>
+
+                <div class="ipess-utility-right">
+                    <a href="{{ route('safeguards.index') }}" class="ipess-utility-safeguard">
+                        <i class="bi bi-shield-exclamation"></i>
+                        <span class="d-none d-sm-inline">Safeguards Report</span>
+                        <span class="d-inline d-sm-none">Safeguards</span>
+                    </a>
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="ipess-utility-cta">
+                            <i class="bi bi-speedometer2"></i> My Portal
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="ipess-utility-item">
+                            <i class="bi bi-box-arrow-in-right text-warning"></i>
+                            <span class="d-none d-sm-inline">Portal Login</span>
+                            <span class="d-inline d-sm-none">Login</span>
+                        </a>
+                        <a href="{{ route('register') }}" class="ipess-utility-outline d-none d-md-inline-flex">
+                            Register
+                        </a>
+                    @endauth
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Single Unified Bootstrap 5 Navigation Bar -->
+    <!-- LINE 2: Main Sticky Navigation Bar (Strict 1-Line Mobile Row + Modern Dropdowns) -->
     <nav class="navbar navbar-expand-lg ipess-navbar sticky-top no-print">
         <div class="container">
-            <a class="navbar-brand py-1" href="{{ route('home') }}">
-                <x-logo-ipess height="46" />
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ipessMainNav" aria-controls="ipessMainNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <div class="ipess-nav-header-row">
+                <a class="navbar-brand py-0 me-0 ipess-brand-wrap" href="{{ route('home') }}">
+                    <x-logo-ipess height="44" />
+                </a>
+
+                <div class="d-flex align-items-center gap-2 d-lg-none">
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="btn btn-ipess btn-sm rounded-pill px-3 py-1">
+                            <i class="bi bi-grid-1x2-fill me-1"></i>Portal
+                        </a>
+                    @else
+                        <a href="{{ route('register') }}" class="btn btn-ipess btn-sm rounded-pill px-3 py-1">
+                            Apply
+                        </a>
+                    @endauth
+                    <button class="navbar-toggler ipess-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ipessMainNav" aria-controls="ipessMainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="bi bi-list fs-4"></i>
+                    </button>
+                </div>
+            </div>
+
             <div class="collapse navbar-collapse" id="ipessMainNav">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1 pt-3 pt-lg-0">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
                     </li>
@@ -59,25 +92,64 @@
                         <a class="nav-link dropdown-toggle {{ request()->routeIs('about', 'management') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Governance
                         </a>
-                        <ul class="dropdown-menu border shadow-sm">
-                            <li><a class="dropdown-item" href="{{ route('about') }}"><i class="bi bi-bank me-2 text-forest"></i>About IPESS &amp; SPESSE</a></li>
-                            <li><a class="dropdown-item" href="{{ route('management') }}"><i class="bi bi-people me-2 text-forest"></i>Management Committee</a></li>
+                        <ul class="dropdown-menu ipess-dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{{ route('about') }}">
+                                    <span class="ipess-dd-icon"><i class="bi bi-bank"></i></span>
+                                    <span>
+                                        <strong class="d-block">About IPESS &amp; SPESSE</strong>
+                                        <small class="text-muted">Institutional mandate &amp; vision</small>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('management') }}">
+                                    <span class="ipess-dd-icon"><i class="bi bi-people"></i></span>
+                                    <span>
+                                        <strong class="d-block">Management Committee</strong>
+                                        <small class="text-muted">Principal officers &amp; directorate</small>
+                                    </span>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle {{ request()->routeIs('units.show', 'programs') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Academics
                         </a>
-                        <ul class="dropdown-menu border shadow-sm">
-                            <li><a class="dropdown-item" href="{{ route('programs') }}"><i class="bi bi-layers me-2 text-forest"></i>Academic Tracks (A - E)</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ route('units.show', 'procurement-management') }}"><i class="bi bi-briefcase me-2 text-forest"></i>Procurement Management</a></li>
-                            <li><a class="dropdown-item" href="{{ route('units.show', 'environmental-sustainability') }}"><i class="bi bi-tree me-2 text-forest"></i>Environmental Sustainability</a></li>
-                            <li><a class="dropdown-item" href="{{ route('units.show', 'sustainable-social-development') }}"><i class="bi bi-people-fill me-2 text-forest"></i>Sustainable Social Development</a></li>
+                        <ul class="dropdown-menu ipess-dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{{ route('programs') }}">
+                                    <span class="ipess-dd-icon"><i class="bi bi-layers"></i></span>
+                                    <span>
+                                        <strong class="d-block">Academic Tracks (A – E)</strong>
+                                        <small class="text-muted">Executive, PGD, MSc, PhD &amp; BSc</small>
+                                    </span>
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider my-1"></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('units.show', 'procurement-management') }}">
+                                    <span class="ipess-dd-icon"><i class="bi bi-briefcase"></i></span>
+                                    <span><strong class="d-block">Procurement Management</strong></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('units.show', 'environmental-sustainability') }}">
+                                    <span class="ipess-dd-icon"><i class="bi bi-tree"></i></span>
+                                    <span><strong class="d-block">Environmental Sustainability</strong></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('units.show', 'sustainable-social-development') }}">
+                                    <span class="ipess-dd-icon"><i class="bi bi-people-fill"></i></span>
+                                    <span><strong class="d-block">Sustainable Social Development</strong></span>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('media.*') ? 'active' : '' }}" href="{{ route('media.index') }}">Media &amp; Bulletins</a>
+                        <a class="nav-link {{ request()->routeIs('media.*') ? 'active' : '' }}" href="{{ route('media.index') }}">Media</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('safeguards.*') ? 'active' : '' }}" href="{{ route('safeguards.index') }}">Safeguards</a>
@@ -88,15 +160,23 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a>
                     </li>
-                    <li class="nav-item ms-lg-2">
+                    <li class="nav-item ms-lg-2 d-none d-lg-block">
                         @auth
-                            <a href="{{ route('dashboard') }}" class="btn btn-ipess btn-sm px-3">
+                            <a href="{{ route('dashboard') }}" class="btn btn-ipess btn-sm rounded-pill px-4 py-2 shadow-sm">
                                 <i class="bi bi-grid-1x2-fill me-1"></i> Dashboard
                             </a>
                         @else
-                            <a href="{{ route('register') }}" class="btn btn-ipess btn-sm px-3">
+                            <a href="{{ route('register') }}" class="btn btn-ipess btn-sm rounded-pill px-4 py-2 shadow-sm">
                                 <i class="bi bi-pencil-square me-1"></i> Apply Now
                             </a>
+                        @endauth
+                    </li>
+                    <li class="nav-item d-lg-none mt-2 pt-2 border-top d-flex gap-2">
+                        @auth
+                            <a href="{{ route('dashboard') }}" class="btn btn-ipess btn-sm flex-fill">My Portal Dashboard</a>
+                        @else
+                            <a href="{{ route('login') }}" class="btn btn-outline-ipess btn-sm flex-fill">Portal Login</a>
+                            <a href="{{ route('register') }}" class="btn btn-ipess btn-sm flex-fill">Apply Now</a>
                         @endauth
                     </li>
                 </ul>

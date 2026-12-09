@@ -72,15 +72,24 @@ class PublicSiteController extends Controller
     public function programs(Request $request): View
     {
         $category = $request->query('category');
+        $search = trim((string) $request->query('q', ''));
         $tracks = AcademicTrack::where('is_active', true)
             ->when($category && in_array($category, ['executive_short', 'academic_degree'], true), fn ($q) => $q->where('category', $category))
+            ->when($search !== '', function ($q) use ($search) {
+                $q->where(function ($sub) use ($search) {
+                    $sub->where('track_code', 'like', "%{$search}%")
+                        ->orWhere('title', 'like', "%{$search}%")
+                        ->orWhere('target_audience', 'like', "%{$search}%")
+                        ->orWhere('entry_requirements', 'like', "%{$search}%");
+                });
+            })
             ->withCount('courses')
             ->orderBy('id')
             ->get();
 
         $units = Unit::with(['courses.academicTrack'])->orderBy('id')->get();
 
-        return view('public.programs', compact('tracks', 'units', 'category'));
+        return view('public.programs', compact('tracks', 'units', 'category', 'search'));
     }
 
     public function media(Request $request): View

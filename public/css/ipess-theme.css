@@ -45,38 +45,150 @@ h1, h2, h3, h4, h5, h6, .font-heading, .display-1, .display-2, .display-3, .disp
     font-weight: 700 !important;
 }
 
-/* Institutional Utility Bar & Navbar */
+/* Redesigned 2-Line Executive Institutional Header (Fits All Screens) */
 .ipess-utility-bar {
-    background-color: var(--ipess-forest-dark);
+    background: linear-gradient(90deg, #052315 0%, #062D1C 55%, #093B25 100%);
     color: #E2E8F0;
-    font-size: 0.81rem;
-    letter-spacing: 0.01em;
+    font-size: 0.78rem;
+    border-bottom: 1px solid rgba(252, 211, 77, 0.18);
+    padding: 0.42rem 0;
 }
 
-.ipess-utility-bar a {
+.ipess-utility-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.ipess-utility-left,
+.ipess-utility-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.ipess-utility-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     color: #E2E8F0;
     text-decoration: none;
+    font-weight: 500;
     transition: color 0.15s ease;
 }
 
-.ipess-utility-bar a:hover {
+.ipess-utility-item:hover {
     color: #FCD34D;
 }
 
+.ipess-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(21, 115, 71, 0.38);
+    border: 1px solid rgba(167, 243, 208, 0.35);
+    color: #ECFDF5;
+    border-radius: 999px;
+    padding: 0.15rem 0.65rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+.ipess-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+}
+
+.ipess-utility-safeguard {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: #FCD34D;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ipess-utility-safeguard:hover {
+    color: #FDE68A;
+}
+
+.ipess-utility-outline {
+    display: inline-flex;
+    align-items: center;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    padding: 0.12rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.ipess-utility-outline:hover {
+    background: #FFFFFF;
+    color: var(--ipess-forest-dark);
+}
+
+.ipess-utility-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #F59E0B;
+    color: #0F172A !important;
+    border-radius: 999px;
+    padding: 0.14rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
 .ipess-navbar {
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--ipess-border);
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    padding: 0.55rem 0;
+}
+
+.ipess-nav-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+@media (min-width: 992px) {
+    .ipess-nav-header-row {
+        width: auto;
+    }
+}
+
+.ipess-toggler {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 0.55rem !important;
+    padding: 0.2rem 0.45rem !important;
+    color: var(--ipess-forest) !important;
+    box-shadow: none !important;
 }
 
 .ipess-navbar .nav-link {
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 0.91rem;
+    font-size: 0.9rem;
     color: var(--ipess-ink);
-    padding: 0.5rem 0.9rem;
-    border-radius: 0.45rem;
+    padding: 0.48rem 0.85rem;
+    border-radius: 999px;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -84,6 +196,68 @@ h1, h2, h3, h4, h5, h6, .font-heading, .display-1, .display-2, .display-3, .disp
 .ipess-navbar .nav-link.active {
     color: var(--ipess-forest);
     background-color: var(--ipess-emerald-soft);
+}
+
+.ipess-dropdown-menu {
+    border: 1px solid #E2E8F0;
+    border-radius: 0.9rem;
+    padding: 0.5rem;
+    min-width: 260px;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+    margin-top: 0.5rem !important;
+}
+
+.ipess-dropdown-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.6rem;
+    font-size: 0.86rem;
+}
+
+.ipess-dropdown-menu .dropdown-item:hover {
+    background-color: var(--ipess-emerald-soft);
+    color: var(--ipess-forest);
+}
+
+.ipess-dd-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: var(--ipess-emerald-soft);
+    color: var(--ipess-forest);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Mobile Header Strict 2-Line Fit (320px - 991px) */
+@media (max-width: 991.98px) {
+    .ipess-utility-bar {
+        font-size: 0.73rem;
+        padding: 0.35rem 0;
+    }
+    .ipess-utility-left,
+    .ipess-utility-right {
+        gap: 0.65rem;
+    }
+    .ipess-navbar {
+        padding: 0.45rem 0;
+    }
+    .ipess-brand-wrap img {
+        height: 36px !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .ipess-utility-bar {
+        font-size: 0.69rem;
+    }
+    .ipess-brand-wrap img {
+        height: 32px !important;
+    }
 }
 
 /* Institutional Buttons */
@@ -129,7 +303,46 @@ h1, h2, h3, h4, h5, h6, .font-heading, .display-1, .display-2, .display-3, .disp
     color: #FFFFFF;
 }
 
-/* Upgraded Flagship Hero Section */
+/* Horizontal Marquee Notice Ticker */
+.ipess-notice-bar {
+    background: #FEF9E7;
+    border-bottom: 1px solid #FDE68A;
+    overflow: hidden;
+    font-size: 0.86rem;
+}
+
+.ipess-marquee-viewport {
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.ipess-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 3.5rem;
+    will-change: transform;
+    animation: ipessMarqueeScroll 26s linear infinite;
+}
+
+.ipess-notice-bar:hover .ipess-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes ipessMarqueeScroll {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Upgraded Light-Glass Campus Hero & Modern Landing Architecture */
 .ipess-hero {
     background: linear-gradient(135deg, #062D1C 0%, #0B4F32 58%, #157347 100%);
     color: #FFFFFF;
@@ -137,49 +350,156 @@ h1, h2, h3, h4, h5, h6, .font-heading, .display-1, .display-2, .display-3, .disp
     overflow: hidden;
 }
 
-.ipess-hero-flagship {
+.ipess-hero-campus {
     position: relative;
-    min-height: 610px;
+    min-height: 430px;
+    padding: 2.5rem 0 6rem;
     display: flex;
     align-items: center;
-    background-color: #062D1C;
-    color: #FFFFFF;
+    background-size: cover;
+    background-position: center 42%;
+    background-repeat: no-repeat;
     overflow: hidden;
 }
 
-.ipess-hero-bg-photo {
+.ipess-hero-light-glass {
     position: absolute;
     inset: 0;
-    background-size: cover;
-    background-position: center;
-    transform: scale(1.03);
-    filter: brightness(0.42) saturate(1.08);
-    z-index: 0;
-}
-
-.ipess-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, rgba(6, 45, 28, 0.94) 0%, rgba(11, 79, 50, 0.84) 52%, rgba(6, 45, 28, 0.72) 100%);
+    background: linear-gradient(
+        102deg,
+        rgba(6, 45, 28, 0.56) 0%,
+        rgba(11, 79, 50, 0.34) 48%,
+        rgba(255, 255, 255, 0.14) 100%
+    );
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
     z-index: 1;
 }
 
-.ipess-hero-content {
+.ipess-hero-campus .ipess-hero-content {
     position: relative;
     z-index: 2;
 }
 
-.ipess-hero-glass {
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 1rem;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+.ipess-hero-glass-panel {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 1.2rem;
+    padding: 1.65rem 1.85rem;
+    box-shadow: 0 20px 40px rgba(6, 45, 28, 0.22);
+}
+
+.ipess-hero-search-pill {
+    background: #FFFFFF;
+    border-radius: 999px;
+    padding: 0.35rem 0.38rem 0.35rem 1.15rem;
+    box-shadow: 0 12px 28px rgba(6, 45, 28, 0.20);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 560px;
+}
+
+.ipess-hero-search-pill input {
+    border: 0;
+    outline: none;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 0.92rem;
+    color: var(--ipess-ink);
+    flex: 1;
+    min-width: 0;
+}
+
+.ipess-hero-search-pill .btn-ipess {
+    border-radius: 999px;
+    padding: 0.52rem 1.35rem;
+}
+
+/* 3 Floating Overlap Cards (Signature Modern EdTech Layout) */
+.ipess-overlap-deck {
+    position: relative;
+    z-index: 5;
+    margin-top: -3.75rem;
+}
+
+.ipess-overlap-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1.15rem;
+    padding: 1.35rem 1.45rem;
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    height: 100%;
+}
+
+.ipess-overlap-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 48px rgba(11, 79, 50, 0.13);
+    border-color: #A7F3D0;
+}
+
+.ipess-soft-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.ipess-soft-icon-emerald {
+    background: var(--ipess-emerald-soft);
+    color: var(--ipess-forest);
+}
+
+.ipess-soft-icon-gold {
+    background: var(--ipess-gold-soft);
+    color: #B45309;
+}
+
+.ipess-soft-icon-teal {
+    background: #F0FDFA;
+    color: #0F766E;
+}
+
+.ipess-soft-icon-slate {
+    background: #F1F5F9;
+    color: var(--ipess-ink);
+}
+
+.ipess-section-soft {
+    background-color: #F4F9F6;
+}
+
+.ipess-modern-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 1.15rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ipess-modern-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(11, 79, 50, 0.09);
+    border-color: #A7F3D0;
+}
+
+.ipess-cta-banner {
+    background: linear-gradient(120deg, #062D1C 0%, #0B4F32 62%, #157347 100%);
+    border-radius: 1.5rem;
+    color: #FFFFFF;
+    box-shadow: 0 20px 44px rgba(6, 45, 28, 0.18);
 }
 
 .ipess-hero-stat-pill {
-    background: rgba(255, 255, 255, 0.11);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     backdrop-filter: blur(8px);
     border-radius: 0.75rem;
     padding: 0.75rem 1rem;
@@ -515,6 +835,23 @@ h1, h2, h3, h4, h5, h6, .font-heading, .display-1, .display-2, .display-3, .disp
     }
     to {
         transform: scaleX(0);
+    }
+}
+
+/* Mobile Justified Text Readability */
+@media (max-width: 767.98px) {
+    main p,
+    main .lead,
+    main .accordion-body,
+    main .ipess-card p,
+    main .ipess-modern-card p,
+    main .ipess-overlap-card p,
+    main .list-unstyled li span,
+    footer p {
+        text-align: justify !important;
+        text-justify: inter-word;
+        hyphens: auto;
+        -webkit-hyphens: auto;
     }
 }
 
