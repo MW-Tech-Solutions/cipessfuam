@@ -17,7 +17,7 @@
                             <x-logo-ipess height="48" :light="true" />
                         </div>
                         <span class="badge rounded-pill bg-warning text-dark fw-bold px-3 py-2 mb-3">
-                            <i class="bi bi-mortarboard-fill me-1"></i> 2026/2027 Online Admissions
+                            <i class="bi bi-mortarboard-fill me-1"></i> {{ $siteSettings['academic_session'] ?? '2026/2027' }} Online Admissions
                         </span>
                         <h2 class="h2 fw-extrabold text-white mb-3">
                             Begin Your PESS Certification or Degree Journey

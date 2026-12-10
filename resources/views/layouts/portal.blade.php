@@ -122,7 +122,7 @@
                 </div>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <span class="badge ipess-badge-soft d-none sm-inline-block"><i class="bi bi-calendar3 me-1"></i>{{ $siteSettings['academic_session'] ?? '2026/2027' }}</span>
+                <span class="badge ipess-badge-soft d-none d-sm-inline-block"><i class="bi bi-calendar3 me-1"></i>{{ $siteSettings['academic_session'] ?? '2026/2027' }}</span>
                 <a href="{{ route('home') }}" class="btn btn-outline-ipess btn-sm"><i class="bi bi-house me-1"></i>Website</a>
             </div>
         </header>

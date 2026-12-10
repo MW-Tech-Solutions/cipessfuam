@@ -139,6 +139,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/users', [AdminController::class, 'storeUser'])->name('users.store');
         Route::post('/users/{user}/toggle', [AdminController::class, 'toggleUser'])->name('users.toggle');
         Route::post('/users/{user}/role', [AdminController::class, 'updateUserRole'])->name('users.role');
+        Route::put('/tracks/{track}', [AdminController::class, 'updateTrack'])->name('tracks.update');
+        Route::put('/units/{unit}', [AdminController::class, 'updateUnit'])->name('units.update');
         Route::post('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
         Route::get('/db/backup-sql', [AdminController::class, 'downloadSqlBackup'])->name('db.backup');
         Route::get('/db/export/{table}', [AdminController::class, 'exportTableCsv'])->name('db.export');

@@ -7,6 +7,8 @@
 @section('content')
 <ul class="nav nav-tabs mb-4" role="tablist">
     <li class="nav-item"><button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#adminUsers" type="button"><i class="bi bi-people-fill me-1"></i>Users &amp; Roles</button></li>
+    <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#adminTracks" type="button"><i class="bi bi-cash-stack me-1"></i>Tracks &amp; Pricing</button></li>
+    <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#adminUnits" type="button"><i class="bi bi-diagram-3 me-1"></i>Core Units</button></li>
     <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#adminSettings" type="button"><i class="bi bi-sliders me-1"></i>Site Settings</button></li>
     <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#adminAudit" type="button"><i class="bi bi-journal-text me-1"></i>Audit Logs</button></li>
     <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#adminMysqli" type="button"><i class="bi bi-database-check me-1"></i>MySQLi Health &amp; Backup</button></li>
@@ -98,7 +100,118 @@
         </div>
     </div>
 
-    <!-- Tab 2: Site Settings -->
+    <!-- Tab 2: Dynamic Tracks & Tuition Pricing -->
+    <div class="tab-pane fade" id="adminTracks">
+        <div class="ipess-card p-4">
+            <h6 class="fw-bold text-forest mb-1"><i class="bi bi-cash-stack me-2"></i>Academic Tracks, Tuition Prices &amp; Admission Windows</h6>
+            <p class="small text-muted mb-4">Changes made here immediately update the Homepage, Programs Comparison Matrix, Applicant Wizard, and newly generated Bursary invoices.</p>
+
+            @foreach($tracks as $track)
+                <form method="POST" action="{{ route('admin.tracks.update', $track) }}" class="p-3 border rounded-3 mb-3 bg-light small">
+                    @csrf
+                    @method('PUT')
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                        <span class="badge bg-dark px-3 py-2">{{ $track->track_code }}</span>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" name="is_active" value="1" id="trackActive{{ $track->id }}" @checked($track->is_active)>
+                            <label class="form-check-label fw-semibold" for="trackActive{{ $track->id }}">Visible on Website</label>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold mb-1">Programme Title</label>
+                            <input type="text" name="title" value="{{ $track->title }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold mb-1">Tuition Fee (NGN)</label>
+                            <input type="number" step="0.01" min="0" name="fee_amount" value="{{ $track->fee_amount }}" class="form-control form-control-sm fw-bold" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold mb-1">Funding / Sponsorship Type</label>
+                            <select name="funding_type" class="form-select form-select-sm" required>
+                                @foreach(\App\Models\AcademicTrack::FUNDING_LABELS as $fk => $fl)
+                                    <option value="{{ $fk }}" @selected($track->funding_type === $fk)>{{ $fl }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold mb-1">Admission Status</label>
+                            <select name="admission_status" class="form-select form-select-sm" required>
+                                <option value="open" @selected($track->admission_status === 'open')>Open</option>
+                                <option value="upcoming" @selected($track->admission_status === 'upcoming')>Upcoming</option>
+                                <option value="closed" @selected($track->admission_status === 'closed')>Closed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold mb-1">Application Deadline</label>
+                            <input type="date" name="application_deadline" value="{{ $track->application_deadline?->format('Y-m-d') }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold mb-1">Duration</label>
+                            <input type="text" name="duration" value="{{ $track->duration }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold mb-1">Delivery Mode</label>
+                            <input type="text" name="delivery_mode" value="{{ $track->delivery_mode }}" class="form-control form-control-sm" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold mb-1">Target Audience</label>
+                            <input type="text" name="target_audience" value="{{ $track->target_audience }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold mb-1">Entry Requirements</label>
+                            <input type="text" name="entry_requirements" value="{{ $track->entry_requirements }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-2 d-grid">
+                            <button type="submit" class="btn btn-ipess btn-sm"><i class="bi bi-save me-1"></i>Save Track</button>
+                        </div>
+                    </div>
+                </form>
+            @endforeach
+        </div>
+    </div>
+
+    <!-- Tab 3: Core Units & Prospectus PDFs -->
+    <div class="tab-pane fade" id="adminUnits">
+        <div class="ipess-card p-4">
+            <h6 class="fw-bold text-forest mb-3"><i class="bi bi-diagram-3 me-2"></i>Core Academic Units &amp; Prospectus PDFs</h6>
+            @foreach($units as $unit)
+                <form method="POST" action="{{ route('admin.units.update', $unit) }}" enctype="multipart/form-data" class="p-3 border rounded-3 mb-3 bg-light small">
+                    @csrf
+                    @method('PUT')
+                    <div class="row g-2 mb-2">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold mb-1">[{{ $unit->code }}] Unit Name</label>
+                            <input type="text" name="name" value="{{ $unit->name }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold mb-1">Tagline</label>
+                            <input type="text" name="tagline" value="{{ $unit->tagline }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold mb-1">Replace Prospectus PDF</label>
+                            <input type="file" name="prospectus_pdf" class="form-control form-control-sm" accept=".pdf">
+                        </div>
+                    </div>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-10">
+                            <label class="form-label fw-semibold mb-1">Unit Overview</label>
+                            <textarea name="overview" rows="2" class="form-control form-control-sm" required>{{ $unit->overview }}</textarea>
+                        </div>
+                        <div class="col-md-2 d-grid">
+                            <button type="submit" class="btn btn-ipess btn-sm"><i class="bi bi-save me-1"></i>Save Unit</button>
+                        </div>
+                    </div>
+                </form>
+            @endforeach
+        </div>
+    </div>
+
+    <!-- Tab 4: Site Settings -->
     <div class="tab-pane fade" id="adminSettings">
         <div class="ipess-card p-4">
             <h6 class="fw-bold text-forest mb-3">Institutional Site Settings</h6>

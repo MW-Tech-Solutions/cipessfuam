@@ -34,6 +34,11 @@
     </div>
 @endif
 
+@php
+    $trainedMetric = $metrics->firstWhere('display_order', 1) ?? $metrics->first();
+    $facultyMetric = $metrics->firstWhere('display_order', 3);
+    $currentSession = $siteSettings['academic_session'] ?? '2026/2027';
+@endphp
 <!-- HERO SECTION: Real IPESS-JOSTUM Campus Photo + Very Light Glass Overlay + Pill Search Bar -->
 <section class="ipess-hero-campus" style="background-image: url('{{ asset('images/cipess/hero-campus.jpg') }}');">
     <div class="ipess-hero-light-glass"></div>
@@ -41,47 +46,50 @@
         <div class="row align-items-center">
             <div class="col-lg-8 col-xl-7">
                 <div class="ipess-hero-glass-panel">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                        <span class="badge rounded-pill bg-white text-forest fw-bold px-3 py-1 shadow-sm">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill bg-white text-forest fw-bold px-3 py-2 shadow-sm">
                             <i class="bi bi-award-fill text-gold me-1"></i> World Bank SPESSE Centre of Excellence
                         </span>
-                        <span class="badge rounded-pill bg-warning text-dark fw-bold px-3 py-1 shadow-sm">
-                            <i class="bi bi-broadcast me-1"></i> 2026/2027 Admissions Open
+                        <span class="ipess-pulse-badge">
+                            <span class="ipess-pulse-dot"></span>
+                            {{ $siteSettings['admission_banner_status'] ?? ($currentSession . ' Admissions Open') }}
                         </span>
                     </div>
 
-                    <h1 class="display-5 fw-extrabold text-white mb-2" style="line-height: 1.14; text-shadow: 0 2px 14px rgba(6, 45, 28, 0.35);">
-                        Advancing Excellence in Procurement, Environmental &amp; Social Standards
+                    <h1 class="display-5 fw-extrabold text-white mb-2" style="line-height: 1.13; text-shadow: 0 2px 16px rgba(4, 30, 18, 0.38);">
+                        Advancing Excellence in <span class="ipess-hero-headline-gold">Procurement, Environmental &amp; Social Standards</span>
                     </h1>
 
-                    <p class="text-white mb-3" style="font-size: 0.98rem; text-shadow: 0 1px 8px rgba(6, 45, 28, 0.35);">
+                    <p class="text-white opacity-95 mb-3" style="font-size: 0.98rem; text-shadow: 0 1px 10px rgba(4, 30, 18, 0.4);">
                         Hosted at <strong>Joseph Sarwuan Tarka University, Makurdi (JOSTUM)</strong>—discover accredited Tracks A–E programmes for public officers, industry practitioners, and degree scholars.
                     </p>
 
-                    <!-- Signature Pill Search Bar -->
+                    <!-- Signature Glowing Pill Search Bar -->
                     <form method="GET" action="{{ route('programs') }}" class="ipess-hero-search-pill mb-3">
                         <i class="bi bi-search text-forest fs-5"></i>
                         <input type="text" name="q" placeholder="Search Tracks A–E, Procurement, Environmental, Social, PGD, MSc..." aria-label="Search IPESS programmes">
                         <button type="submit" class="btn btn-ipess fw-bold">Search</button>
                     </form>
 
-                    <!-- Quick Trust Highlights & Partner Marks -->
-                    <div class="d-flex flex-wrap align-items-center gap-3 small text-white fw-medium">
-                        <span><i class="bi bi-check-circle-fill text-warning me-1"></i>World Bank Sponsored (Track B)</span>
-                        <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Subsidized Executive &amp; PG Tracks</span>
-                        <span><i class="bi bi-check-circle-fill text-warning me-1"></i>1,053+ Trained Professionals</span>
+                    <!-- Micro-Glass Trust Chips -->
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="ipess-hero-chip"><i class="bi bi-check-circle-fill text-warning"></i>World Bank Sponsored (Track B)</span>
+                        <span class="ipess-hero-chip"><i class="bi bi-check-circle-fill text-warning"></i>Subsidized Executive &amp; PG Tracks</span>
+                        @if($trainedMetric)
+                            <span class="ipess-hero-chip"><i class="bi bi-check-circle-fill text-warning"></i>{{ number_format($trainedMetric->metric_value) }}{{ $trainedMetric->suffix }} {{ $trainedMetric->label }}</span>
+                        @endif
                     </div>
 
                     <div class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-3 border-top border-white border-opacity-25">
-                        <a href="{{ auth()->check() ? route('applicant.apply') : route('register') }}" class="btn btn-ipess-gold btn-sm px-3 py-2 shadow-sm">
+                        <a href="{{ auth()->check() ? route('applicant.apply') : route('register') }}" class="btn btn-ipess-gold-glow btn-sm px-4 py-2">
                             <i class="bi bi-pencil-square me-1"></i>Apply Now
                         </a>
-                        <a href="{{ route('programs') }}" class="btn btn-light btn-sm text-forest fw-bold px-3 py-2 shadow-sm">
+                        <a href="{{ route('programs') }}" class="btn btn-ipess-glass-light btn-sm px-4 py-2">
                             <i class="bi bi-layers me-1"></i>View All Tracks
                         </a>
                         <div class="ms-lg-auto d-none d-sm-flex align-items-center gap-2">
-                            <x-logo-spesse height="26" :light="true" />
-                            <x-logo-worldbank height="26" :light="true" />
+                            <x-logo-spesse height="28" :light="true" />
+                            <x-logo-worldbank height="28" :light="true" />
                         </div>
                     </div>
                 </div>
@@ -135,7 +143,7 @@
                 <p class="text-muted mb-0">Transparent sponsorship, tuition schedules, and direct online admissions across all five tracks.</p>
             </div>
             <div class="btn-group" role="group" aria-label="Filter academic tracks">
-                <button type="button" class="btn btn-ipess btn-sm track-filter-btn active px-3" data-filter="all">All Tracks (5)</button>
+                <button type="button" class="btn btn-ipess btn-sm track-filter-btn active px-3" data-filter="all">All Tracks ({{ $tracks->count() }})</button>
                 <button type="button" class="btn btn-outline-ipess btn-sm track-filter-btn px-3" data-filter="executive_short">Executive &amp; Certificate</button>
                 <button type="button" class="btn btn-outline-ipess btn-sm track-filter-btn px-3" data-filter="academic_degree">PGD, MSc, PhD &amp; BSc</button>
             </div>
@@ -226,7 +234,13 @@
             <div class="col-md-6 col-lg-4">
                 <div class="ipess-modern-card p-4 h-100">
                     <div class="ipess-soft-icon ipess-soft-icon-emerald mb-3"><i class="bi bi-person-workspace"></i></div>
-                    <h6 class="fw-extrabold mb-2">35+ Expert Faculty &amp; Advisors</h6>
+                    <h6 class="fw-extrabold mb-2">
+                        @if($facultyMetric)
+                            {{ number_format($facultyMetric->metric_value) }}{{ $facultyMetric->suffix }} {{ $facultyMetric->label }}
+                        @else
+                            Expert Faculty &amp; Industry Advisors
+                        @endif
+                    </h6>
                     <p class="small text-muted mb-0">Learn directly from senior university professors, BPP procurement specialists, EIA scientists, and social safeguards practitioners.</p>
                 </div>
             </div>
@@ -507,7 +521,7 @@
                 <div>
                     <h3 class="fw-extrabold text-white mb-1">Ready to Advance Your Career in PESS Standards?</h3>
                     <p class="small text-light opacity-90 mb-0">
-                        Apply online for 2026/2027 Tracks A–D or contact the IPESS – JOSTUM Secretariat for institutional MDA nominations and programme inquiries.
+                        Apply online for {{ $currentSession }} open tracks or contact the IPESS – JOSTUM Secretariat for institutional MDA nominations and programme inquiries.
                     </p>
                 </div>
             </div>

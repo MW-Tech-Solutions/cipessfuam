@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AcademicTrack;
 use App\Models\AuditLog;
 use App\Models\SiteSetting;
 use App\Models\Unit;
@@ -26,11 +27,12 @@ class AdminController extends Controller
     {
         $users = User::with('unit')->orderBy('role')->orderBy('name')->paginate(15, ['*'], 'users_page');
         $units = Unit::orderBy('id')->get();
+        $tracks = AcademicTrack::orderBy('id')->get();
         $settings = SiteSetting::orderBy('group')->orderBy('key')->get();
         $auditLogs = AuditLog::with('user')->latest('created_at')->paginate(20, ['*'], 'logs_page');
         $dbHealth = $this->mysqliService->getHealthDiagnostics();
 
-        return view('portal.admin.dashboard', compact('users', 'units', 'settings', 'auditLogs', 'dbHealth'));
+        return view('portal.admin.dashboard', compact('users', 'units', 'tracks', 'settings', 'auditLogs', 'dbHealth'));
     }
 
     public function storeUser(Request $request): RedirectResponse
@@ -92,6 +94,56 @@ class AdminController extends Controller
         AuditLogger::log('admin.user_role_updated', $user, $old, $validated);
 
         return back()->with('success', "Role assignment updated for {$user->name}.");
+    }
+
+    public function updateTrack(Request $request, AcademicTrack $track): RedirectResponse
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'duration' => ['required', 'string', 'max:100'],
+            'delivery_mode' => ['required', 'string', 'max:120'],
+            'fee_amount' => ['required', 'numeric', 'min:0'],
+            'funding_type' => ['required', Rule::in(['world_bank_sponsored', 'subsidized', 'self_sponsored'])],
+            'admission_status' => ['required', Rule::in(['open', 'upcoming', 'closed'])],
+            'application_deadline' => ['nullable', 'date'],
+            'target_audience' => ['required', 'string'],
+            'entry_requirements' => ['required', 'string'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $old = $track->only(['fee_amount', 'funding_type', 'admission_status', 'application_deadline']);
+        $track->update(array_merge($validated, [
+            'is_active' => $request->boolean('is_active', true),
+        ]));
+
+        AuditLogger::log('admin.track_pricing_updated', $track, $old, $track->only(['fee_amount', 'funding_type', 'admission_status', 'application_deadline']));
+
+        return back()->with('success', "{$track->track_code} tuition pricing and admissions configuration updated.");
+    }
+
+    public function updateUnit(Request $request, Unit $unit): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'tagline' => ['required', 'string', 'max:500'],
+            'overview' => ['required', 'string'],
+            'prospectus_pdf' => ['nullable', 'file', 'mimes:pdf', 'max:15360'],
+        ]);
+
+        $payload = [
+            'name' => $validated['name'],
+            'tagline' => $validated['tagline'],
+            'overview' => $validated['overview'],
+        ];
+
+        if ($request->hasFile('prospectus_pdf')) {
+            $payload['prospectus_pdf_path'] = $request->file('prospectus_pdf')->store('prospectuses', 'public');
+        }
+
+        $unit->update($payload);
+        AuditLogger::log('admin.unit_updated', $unit);
+
+        return back()->with('success', "Academic unit '{$unit->name}' updated.");
     }
 
     public function updateSettings(Request $request): RedirectResponse

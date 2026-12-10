@@ -96,7 +96,8 @@
                         </button>
                     </form>
 
-                    <!-- Collapsible Demo Role Switcher / Quick Credentials -->
+                    @if(!app()->isProduction() || filter_var(env('SHOW_DEMO_CREDENTIALS', false), FILTER_VALIDATE_BOOLEAN))
+                    <!-- Collapsible Demo Role Switcher / Quick Credentials (Hidden automatically in Production) -->
                     <div class="mt-4 pt-4 border-top">
                         <button class="btn btn-light border w-100 d-flex justify-content-between align-items-center py-2 px-3 small fw-bold text-forest" type="button" data-bs-toggle="collapse" data-bs-target="#demoCredentialsCard" aria-expanded="false">
                             <span><i class="bi bi-key-fill text-gold me-2"></i>Demo Role Switcher / Quick Test Credentials</span>
@@ -129,6 +130,7 @@
                             </div>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </div>

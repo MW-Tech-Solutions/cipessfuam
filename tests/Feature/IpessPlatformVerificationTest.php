@@ -87,6 +87,32 @@ class IpessPlatformVerificationTest extends TestCase
         $this->assertGreaterThanOrEqual(16, $diag['table_count']);
     }
 
+    public function test_dynamic_track_pricing_update_reflects_on_public_pages(): void
+    {
+        $admin = User::where('email', 'admin@cipessfuam.edu.ng')->firstOrFail();
+        $track = \App\Models\AcademicTrack::where('track_code', 'Track A')->firstOrFail();
+        $originalFee = $track->fee_amount;
+
+        $this->actingAs($admin)->put('/admin/tracks/' . $track->id, [
+            'title' => $track->title,
+            'duration' => $track->duration,
+            'delivery_mode' => $track->delivery_mode,
+            'fee_amount' => 88500.00,
+            'funding_type' => $track->funding_type,
+            'admission_status' => $track->admission_status,
+            'application_deadline' => $track->application_deadline?->format('Y-m-d'),
+            'target_audience' => $track->target_audience,
+            'entry_requirements' => $track->entry_requirements,
+            'is_active' => 1,
+        ])->assertRedirect();
+
+        $this->get('/')->assertSee('88,500.00');
+        $this->get('/programs')->assertSee('88,500.00');
+
+        // Restore original seeded fee
+        $track->update(['fee_amount' => $originalFee]);
+    }
+
     public function test_strict_zero_emoji_and_zero_todo_compliance(): void
     {
         $dirs = [
